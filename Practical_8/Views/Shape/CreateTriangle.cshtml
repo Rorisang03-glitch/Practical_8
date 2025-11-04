@@ -1,0 +1,113 @@
+﻿
+@model Practical_8.Models.Triangle
+
+@{
+    ViewBag.Title = "Add a Triangle";
+}
+
+<h2>Add a Triangle</h2>
+
+@using (Html.BeginForm("CreateTriangle", "Shape", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Triangle</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.FillColor, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <select name="FillColor" class="form-control">
+                    <option value="#F1472E">Red</option>
+                    <option value="#FF8000">Orange</option>
+                    <option value="#FFFF00">Yellow</option>
+                    <option value="#40FF00">Green</option>
+                    <option value="#0080FF">Blue</option>
+                    <option value="#8000FF">Purple</option>
+                </select>
+                @Html.ValidationMessageFor(model => model.FillColor, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.StrokeColor, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <select name="StrokeColor" class="form-control">
+                    <option value="#000000">Black</option>
+                    <option value="#F1472E">Red</option>
+                    <option value="#FF8000">Orange</option>
+                    <option value="#FFFF00">Yellow</option>
+                    <option value="#40FF00">Green</option>
+                    <option value="#0080FF">Blue</option>
+                </select>
+                @Html.ValidationMessageFor(model => model.StrokeColor, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.StrokeWidth, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.StrokeWidth, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1", max = "10" } })
+                @Html.ValidationMessageFor(model => model.StrokeWidth, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.X, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.X, new { htmlAttributes = new { @class = "form-control", type = "number", min = "0", max = "450" } })
+                @Html.ValidationMessageFor(model => model.X, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Y, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Y, new { htmlAttributes = new { @class = "form-control", type = "number", min = "0", max = "450" } })
+                @Html.ValidationMessageFor(model => model.Y, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SideA, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.SideA, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1", max = "450" } })
+                @Html.ValidationMessageFor(model => model.SideA, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SideB, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.SideB, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1", max = "450" } })
+                @Html.ValidationMessageFor(model => model.SideB, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SideC, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.SideC, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1", max = "450" } })
+                @Html.ValidationMessageFor(model => model.SideC, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                @Html.ActionLink("Back to List", "ChooseShape", "Home", new { area = "" }, new { @class = "btn btn-secondary" })
+            </div>
+        </div>
+    </div>
+}
+

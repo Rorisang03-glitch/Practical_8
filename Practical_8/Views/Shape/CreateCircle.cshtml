@@ -1,0 +1,38 @@
+﻿
+@model Practical_8.Models.Circle
+
+@{
+    ViewBag.Title = "Add a Circle";
+}
+
+<h2>Add a Circle</h2>
+
+@using (Html.BeginForm("CreateCircle", "Shape", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Circle</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- Same form structure as Rectangle but with Radius instead of Width/Height -->
+        <div class="form-group">
+            @Html.LabelFor(model => model.Radius, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Radius, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1", max = "225" } })
+                @Html.ValidationMessageFor(model => model.Radius, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- Include all other common properties (Description, Colors, Coordinates, etc.) -->
+        <!-- Copy the common form groups from CreateRectangle.cshtml -->
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-primary" />
+                @Html.ActionLink("Back to List", "ChooseShape", "Home", new { area = "" }, new { @class = "btn btn-secondary" })
+            </div>
+        </div>
+    </div>
+}

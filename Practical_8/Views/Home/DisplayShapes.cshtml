@@ -1,0 +1,40 @@
+﻿
+@model List<Practical_8.Models.Shape>
+
+@{
+    ViewBag.Title = "Shape Display";
+}
+
+<div class="container mt-4">
+    <h2>Shape Display</h2>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            <p>No shapes have been created yet.</p>
+            @Html.ActionLink("Create Your First Shape", "ChooseShape", "Home", new { area = "" }, new { @class = "btn btn-primary" })
+        </div>
+    }
+    else
+    {
+        <div class="mb-3">
+            @Html.ActionLink("Add Shape", "ChooseShape", "Home", new { area = "" }, new { @class = "btn btn-success" })
+        </div>
+
+        foreach (var shape in Model)
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>@shape.Description</h5>
+                    <small>Area: @shape.GetArea().ToString("F2") square units</small>
+                </div>
+                <div class="card-body">
+                    <svg width="450" height="450" style="border: 1px solid #ccc; background-color: #f8f9fa;">
+                        @Html.Raw(shape.GetSVG())
+                    </svg>
+                </div>
+            </div>
+        }
+    }
+</div>
+

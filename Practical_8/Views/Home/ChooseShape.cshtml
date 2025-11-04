@@ -1,0 +1,68 @@
+﻿
+@{
+    ViewBag.Title = "Choose Shape";
+}
+
+<div class="container mt-4">
+    <h2>Choose the type of shape to display</h2>
+
+    <!-- TEST BUTTONS FIRST -->
+    <div class="alert alert-warning">
+        <h5>Test Basic Navigation:</h5>
+        <p>@Html.ActionLink("Test Circle", "TestCircle", "Home", null, new { @class = "btn btn-info" })</p>
+        <p>@Html.ActionLink("Test Rectangle", "TestRectangle", "Home", null, new { @class = "btn btn-info" })</p>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Circle</h5>
+                    <p class="card-text">Create a circular shape</p>
+                    @Html.ActionLink("Create Circle", "CreateCircle", "Shape", null, new { @class = "btn btn-primary" })
+                    <br />
+                    <small>URL: @Url.Action("CreateCircle", "Shape")</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Rectangle</h5>
+                    <p class="card-text">Create a rectangular shape</p>
+                    @Html.ActionLink("Create Rectangle", "CreateRectangle", "Shape", null, new { @class = "btn btn-primary" })
+                    <br />
+                    <small>URL: @Url.Action("CreateRectangle", "Shape")</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Triangle</h5>
+                    <p class="card-text">Create a triangular shape</p>
+                    @Html.ActionLink("Create Triangle", "CreateTriangle", "Shape", null, new { @class = "btn btn-primary" })
+                    <br />
+                    <small>URL: @Url.Action("CreateTriangle", "Shape")</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Ellipse</h5>
+                    <p class="card-text">Create an elliptical shape</p>
+                    @Html.ActionLink("Create Ellipse", "CreateEllipse", "Shape", null, new { @class = "btn btn-primary" })
+                    <br />
+                    <small>URL: @Url.Action("CreateEllipse", "Shape")</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
